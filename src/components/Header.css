@@ -1,0 +1,274 @@
+/* ===== Kopeko Professional Header Styles ===== */
+:root {
+  --bg-1: #3d2b24; /* deep brown */
+  --bg-2: #6b4a3a; /* warm brown */
+  --accent: #f5d6c6; /* soft cream */
+  --muted: rgba(255, 255, 255, 0.85);
+  --glass: rgba(255, 255, 255, 0.06);
+}
+
+/* ===== Reset hover override ===== */
+.no-hover:hover {
+  background-color: inherit !important;
+  color: white !important;
+  transform: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  cursor: pointer;
+}
+
+/* ===== HEADER STRUCTURE ===== */
+.site-header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.navbar {
+  background: linear-gradient(90deg, var(--bg-1), var(--bg-2));
+  color: white;
+  box-shadow: 0 6px 18px rgba(33, 33, 33, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== BRAND ===== */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass);
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.brand-name {
+  margin-left: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-size: 1.05rem;
+  color: white;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-collapse {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* ===== NAV LINKS ===== */
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease, background 0.18s, transform 0.08s;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+.nav-link.active {
+  color: #00bcd4; /* highlight cyan for active */
+  font-weight: 600;
+}
+
+/* Underline animation */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: #00bcd4;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn-primary-solid {
+  background: var(--accent);
+  color: #2b1a12;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* ===== SEARCH ===== */
+.search-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  width: 220px;
+  transition: width 0.18s;
+}
+
+.search-input:focus {
+  outline: 2px solid rgba(245, 214, 198, 0.14);
+  width: 260px;
+}
+
+/* ===== TOGGLER (MOBILE) ===== */
+.navbar-toggler {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  display: none;
+  order: 2;
+}
+
+.toggler-icon {
+  width: 20px;
+  height: 2px;
+  background: var(--muted);
+  display: block;
+  position: relative;
+}
+
+.toggler-icon::before,
+.toggler-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--muted);
+}
+
+.toggler-icon::before {
+  top: -6px;
+}
+
+.toggler-icon::after {
+  bottom: -6px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .search-input {
+    display: none;
+  }
+
+  .navbar-toggler {
+    display: block;
+    order: 1;
+    margin-left: auto;
+  }
+
+  .nav-collapse {
+    position: absolute;
+    right: 12px;
+    left: 12px;
+    top: 64px;
+    background: linear-gradient(
+      180deg,
+      rgba(61, 43, 36, 0.98),
+      rgba(107, 74, 58, 0.98)
+    );
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 12px 40px rgba(10, 10, 10, 0.35);
+    transform-origin: top;
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleY(0.96);
+    transition: all 0.18s ease;
+  }
+
+  .nav-collapse.open {
+    opacity: 1;
+    visibility: visible;
+    transform: scaleY(1);
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .navbar-inner {
+    padding: 0.6rem;
+  }
+
+  .search-input {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+.nav-link:focus,
+.btn:focus,
+.search-input:focus {
+  box-shadow: 0 0 0 3px rgba(245, 214, 198, 0.08);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}

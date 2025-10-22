@@ -1,0 +1,105 @@
+/* Layout */
+.reservation-page {
+  max-width: 600px;
+  margin: 60px auto;
+  background: #fff;
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+/* Title */
+.reservation-title {
+  font-size: 1.9rem;
+  text-align: center;
+  color: #2a7a4f;
+  margin-bottom: 5px;
+}
+.reservation-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* Form Elements */
+.reservation-form label {
+  display: block;
+  margin-bottom: 18px;
+  font-weight: 600;
+  color: #2f2f2f;
+}
+
+.reservation-form input,
+.reservation-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+
+.reservation-form input:focus,
+.reservation-form textarea:focus {
+  border-color: #2a7a4f;
+  box-shadow: 0 0 0 3px rgba(42, 122, 79, 0.15);
+  outline: none;
+}
+
+/* Button & Status */
+.reservation-actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.reservation-actions button {
+  background: #2a7a4f;
+  color: #fff;
+  font-weight: 600;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(42, 122, 79, 0.3);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.reservation-actions button:hover {
+  transform: translateY(-2px);
+  background: #24824d;
+}
+
+.reservation-actions button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Status Messages */
+.success, .error {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+.success { color: #2a7a4f; }
+.error { color: #d33; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .reservation-page {
+    padding: 30px 25px;
+  }
+
+  .reservation-title {
+    font-size: 1.6rem;
+  }
+
+  .reservation-actions button {
+    width: 100%;
+  }
+}

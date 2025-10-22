@@ -1,0 +1,203 @@
+/* Footer Styles */
+:root {
+  --footer-bg: #0f0b0a;
+  --footer-gradient: linear-gradient(180deg, #0b0b0b, #0f0b0a);
+  --footer-ink: rgba(255, 255, 255, 0.95);
+  --footer-muted: rgba(255, 255, 255, 0.7);
+  --footer-accent: #f5d6c6;
+  --footer-border: rgba(255, 255, 255, 0.05);
+}
+
+/* Base Layout */
+.site-footer {
+  background: var(--footer-gradient);
+  color: var(--footer-ink);
+  padding: 3rem 0;
+  border-top: 1px solid var(--footer-border);
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  align-items: start;
+  padding: 0 1rem;
+}
+
+/* Brand Section */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-mark {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--footer-accent);
+  transition: transform 0.25s ease;
+}
+
+.brand-mark:hover {
+  transform: rotate(5deg) scale(1.05);
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.brand-small {
+  color: var(--footer-muted);
+  font-size: 0.9rem;
+}
+
+/* Navigation Links */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-nav a {
+  color: var(--footer-muted);
+  text-decoration: none;
+  font-size: 0.96rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--footer-accent);
+  transform: translateX(3px);
+}
+
+.footer-nav a::before {
+  font-size: 1.1rem;
+}
+
+.footer-nav a[href*="instagram"]::before { content: "📸"; }
+.footer-nav a[href*="facebook"]::before { content: "📘"; }
+.footer-nav a[href*="twitter"]::before,
+.footer-nav a[href*="x"]::before { content: "🐦"; }
+.footer-nav a[href*="linkedin"]::before { content: "💼"; }
+
+/* Subscribe Form */
+.footer-subscribe {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-subscribe input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--footer-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--footer-ink);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.footer-subscribe input:focus {
+  border-color: var(--footer-accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer-subscribe .btn-sub {
+  background: var(--footer-accent);
+  color: #1a0f0b;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  /* Removed transition for hover */
+  transition: none;
+}
+
+/* Disable hover effect */
+.footer-subscribe .btn-sub:hover,
+.footer-subscribe .btn-sub:focus,
+.footer-subscribe .btn-sub:active {
+  background: var(--footer-accent);
+  color: #1a0f0b;
+  transform: none;
+  opacity: 1;
+}
+
+/* Contact Section */
+.footer-contact {
+  text-align: right;
+}
+
+.footer-contact .muted {
+  color: var(--footer-muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* Social Icon Animation */
+.social-icon {
+  font-size: 1.2rem;
+  color: var(--footer-accent);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.footer-nav a:hover .social-icon {
+  color: var(--footer-accent);
+  transform: scale(1.15);
+}
+
+/* Accessibility Helper */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Responsive Layouts */
+@media (max-width: 900px) {
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .footer-subscribe {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-subscribe input,
+  .footer-subscribe .btn-sub {
+    width: 100%;
+  }
+}
